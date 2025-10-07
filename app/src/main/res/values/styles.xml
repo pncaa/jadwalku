@@ -11,4 +11,14 @@
         <item name="android:textColor">@color/white</item>
         <item name="android:numbersBackgroundColor">#1A2A6C</item>
     </style>
+
+    <style name="Widget.Jadwalku.AppWidget.Container" parent="android:Widget">
+        <item name="android:id">@android:id/background</item>
+        <item name="android:background">?android:attr/colorBackground</item>
+    </style>
+
+    <style name="Widget.Jadwalku.AppWidget.InnerView" parent="android:Widget">
+        <item name="android:background">?android:attr/colorBackground</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
 </resources>

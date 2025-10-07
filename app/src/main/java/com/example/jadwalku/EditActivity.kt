@@ -62,18 +62,24 @@ class EditActivity : AppCompatActivity() {
         // Tombol Simpan
         btnSimpan.setOnClickListener {
             if (edtNama.text.isNotEmpty() && edtHari.text.isNotEmpty() && edtRuangan.text.isNotEmpty()) {
-                val updated = Jadwal(
-                    id = jadwalId,
-                    namajadwal = edtNama.text.toString(),
-                    hari = edtHari.text.toString(),
-                    ruangan = edtRuangan.text.toString(),
-                    waktumulai = (edtMulai.hour * 60 + edtMulai.minute).toLong(),
-                    waktuselesai = (edtSelesai.hour * 60 + edtSelesai.minute).toLong()
-                )
-                database.jadwalDao().update(updated)
-                finish()
+                val mulai = edtMulai.hour * 60 + edtMulai.minute
+                val selesai = edtSelesai.hour * 60 + edtSelesai.minute
+                if (mulai < selesai) {
+                    val updated = Jadwal(
+                        id = jadwalId,
+                        namajadwal = edtNama.text.toString(),
+                        hari = edtHari.text.toString(),
+                        ruangan = edtRuangan.text.toString(),
+                        waktumulai = mulai.toLong(),
+                        waktuselesai = selesai.toLong()
+                    )
+                    database.jadwalDao().update(updated)
+                    finish()
+                } else {
+                    Toast.makeText(this, "Perhatikan lagi waktunya kids!!!", Toast.LENGTH_SHORT).show()
+                }
             } else {
-                Toast.makeText(this, "Data tidak boleh kosong", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Datamu kosong kids!!!", Toast.LENGTH_SHORT).show()
             }
         }
 
